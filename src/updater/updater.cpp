@@ -7,21 +7,21 @@ using namespace geode::prelude;
 
 namespace ScarletUtils::UpdateHook {
     namespace {
-        std::vector<std::function<void(bool)>> g_preTps;
-        std::vector<std::function<void(bool)>> g_postTps;
-        std::vector<std::function<void(bool)>> g_latePostTps;
+        std::vector<geode::Function<void(bool)>> g_preTps;
+        std::vector<geode::Function<void(bool)>> g_postTps;
+        std::vector<geode::Function<void(bool)>> g_latePostTps;
     }
 
-    void preTps(std::function<void(bool)> func) {
-        g_preTps.push_back(func);
+    void preTps(geode::Function<void(bool)> func) {
+        g_preTps.push_back(std::move(func));
     }
 
-    void postTps(std::function<void(bool)> func) {
-        g_postTps.push_back(func);
+    void postTps(geode::Function<void(bool)> func) {
+        g_postTps.push_back(std::move(func));
     }
 
-    void latePostTps(std::function<void(bool)> func) {
-        g_latePostTps.push_back(func);
+    void latePostTps(geode::Function<void(bool)> func) {
+        g_latePostTps.push_back(std::move(func));
     }
 }
 
@@ -40,17 +40,17 @@ class $modify(GJBaseGameLayer) {
 class $modify(GJBaseGameLayer) {
 #ifndef GEODE_IS_MACOS
     void processCommands(float dt, bool isHalfTick, bool isLastTick) {
-        for (const auto& func : ScarletUtils::UpdateHook::g_preTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_preTps) {
             func(isHalfTick);
         }
 
         GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
 
-        for (const auto& func : ScarletUtils::UpdateHook::g_postTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_postTps) {
             func(isHalfTick);
         }
 
-        for (const auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
             func(isHalfTick);
         }
     }
