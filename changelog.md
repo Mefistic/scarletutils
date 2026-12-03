@@ -1,5 +1,9 @@
 # Changelog
 
+# 2.6.0
+- Ported to 2.2091
+- Slight optimizations
+
 # 2.5.1
 - Added iOS support
 - Fixed maintain gravity not working on mobile
