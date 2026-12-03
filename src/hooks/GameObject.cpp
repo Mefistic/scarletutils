@@ -2,7 +2,7 @@
 #include <Geode/modify/GameObject.hpp>
 
 class $modify(ScarletGameObject, GameObject) {
-    void addGlow(gd::string frame) {
+    void addGlow(std::string frame) {
         GameObject::addGlow(std::move(frame));
         if (!PlayLayer::get() || !layoutMode) return;
         
