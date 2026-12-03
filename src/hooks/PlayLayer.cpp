@@ -14,7 +14,7 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         if (!layoutMode)
             return PlayLayer::addObject(object);
 
-        if (filter.contains(object->m_objectID)) {
+        if (bitsetContains(filter, object->m_objectID)) {
             object->m_isHide = true;
             return;
         }

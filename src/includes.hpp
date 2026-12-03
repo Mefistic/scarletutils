@@ -97,8 +97,15 @@ extern cocos2d::CCLayerColor* m_endFadeLayer;
 std::array<float, 3> colorToFloat(cocos2d::ccColor3B color);
 cocos2d::ccColor3B floatToColor(float* col);
 
-extern std::unordered_set<int> decoration;
-extern std::unordered_set<int> filter;
+template <size_t N, std::integral T>
+constexpr bool bitsetContains(const std::bitset<N>& bits, T x) noexcept {
+    if constexpr (std::signed_integral<T>)
+        if (x < 0) return false;
+    return static_cast<size_t>(x) < N && bits[static_cast<size_t>(x)];
+}
+
+extern const std::bitset<4386> decoration;
+extern const std::bitset<3613> filter;
 
 extern bool optimizeRingJump;
 extern bool optimizeStartDashing;
