@@ -216,9 +216,6 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
     }
 
     void handleButton(bool down, int button, bool isPlayer1) {
-        #ifdef GEODE_IS_MOBILE
-        m_allowedButtons.clear(); // funny way to allow swift clicks on mobile
-        #endif
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
 };
