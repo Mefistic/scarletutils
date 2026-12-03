@@ -67,17 +67,17 @@ class $modify(GJBaseGameLayer) {
 
         bool isHalfTick = m_isBetweenSteps;
 
-        for (const auto& func : ScarletUtils::UpdateHook::g_preTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_preTps) {
             func(isHalfTick);
         }
 
         GJBaseGameLayer::processQueuedButtons(dt, clearInputQueue);
 
-        for (const auto& func : ScarletUtils::UpdateHook::g_postTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_postTps) {
             func(isHalfTick);
         }
 
-        for (const auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
+        for (auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
             func(isHalfTick);
         }
     }
