@@ -104,22 +104,6 @@ bool optimizeRingJump = false;
 bool optimizeStartDashing = false;
 bool optimizeStopDashing = false;
 
-std::array<float, 3> colorToFloat(cocos2d::ccColor3B color) {
-    return {
-        color.r / 255.0f,
-        color.g / 255.0f,
-        color.b / 255.0f
-    };
-}
-
-cocos2d::ccColor3B floatToColor(float* col) {
-    return {
-        static_cast<uint8_t>(col[0] * 255.0f),
-        static_cast<uint8_t>(col[1] * 255.0f),
-        static_cast<uint8_t>(col[2] * 255.0f)
-    };
-}
-
 // if you add a new int that's bigger than N, as in std::bitset<N>, make N bigger
 const std::bitset<4386> decoration = [](){
     std::bitset<4386> set;
