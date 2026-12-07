@@ -48,7 +48,7 @@ class $modify(ScarletPlayerObject, PlayerObject) {
 
     void startDashing(DashRingObject* object) {
         static int lastOrb;
-        if (noEffect || (optimizeStackedOrbs && optimizeStartDashing && lastOrb == object->m_objectID)) {
+        if (noEffect || (optimizeStackedOrbs && optimizeStartDashing && object && lastOrb == object->m_objectID)) {
             auto og = this->m_playEffects;
             this->m_playEffects = false;
             PlayerObject::startDashing(object);

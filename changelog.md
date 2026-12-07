@@ -1,5 +1,9 @@
 # Changelog
 
+# 2.5.2
+- Updated to Geode 6.1.0 / 2.2091
+- Fixed a dash orb crash with stacked orb optimization
+
 # 2.5.1
 - Added iOS support
 - Fixed maintain gravity not working on mobile

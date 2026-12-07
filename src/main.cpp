@@ -142,7 +142,7 @@ $on_mod(Loaded) {
   ImGuiCocos::get()
       .setup([&] {
         auto *font = ImGui::GetIO().Fonts->AddFontFromFileTTF(
-        (geode::utils::string::pathToString(Mod::get()->getResourcesDir() / "font.ttf")).c_str(),
+        (Mod::get()->getResourcesDir() / "font.ttf").string().c_str(),
         fontSize);
         ImGui::GetIO().FontDefault = font;
       }).draw([&] {
