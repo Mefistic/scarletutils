@@ -1,9 +1,8 @@
 #pragma once
-#include <functional>
-#include <vector>
+#include <Geode/utils/function.hpp>
 
 namespace ScarletUtils::UpdateHook {
-    void preTps(std::function<void(bool)> func);
-    void latePostTps(std::function<void(bool)> func);
-    void postTps(std::function<void(bool)> func);
+    void preTps(geode::Function<void(bool)> func);
+    void latePostTps(geode::Function<void(bool)> func);
+    void postTps(geode::Function<void(bool)> func);
 }
