@@ -1,5 +1,8 @@
 # Changelog
 
+# 2.5.3
+- Fixed pause menu button
+
 # 2.5.2
 - Updated to Geode 6.1.0 / 2.2091
 - Fixed a dash orb crash with stacked orb optimization

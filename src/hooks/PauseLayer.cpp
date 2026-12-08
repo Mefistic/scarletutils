@@ -7,7 +7,7 @@ class $modify(ScarletUtilsPauseLayerHook, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        auto rightButtonMenu = this->getChildByID("right-button-menu");
+        auto rightButtonMenu = this->getChildByIDRecursive("right-button-menu");
         if (!rightButtonMenu) return;
 
         auto sprite = CCSprite::create("logo-button.png"_spr);
@@ -19,6 +19,7 @@ class $modify(ScarletUtilsPauseLayerHook, PauseLayer) {
         );
         btn->setID("scarlet-utils-button"_spr);
 
+        sprite->setScale(0.825f);
         rightButtonMenu->addChild(btn);
         rightButtonMenu->updateLayout();
     }

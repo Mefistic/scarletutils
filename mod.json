@@ -8,7 +8,7 @@
 	},
 	"id": "scarlet.utils",
 	"name": "Scarlet Utils",
-	"version": "v2.5.2",
+	"version": "v2.5.3",
 	"developer": "scarlet",
 	"description": "Tools for botting and showcasing.",
 	"tags": ["cheat","gameplay","utility"],
@@ -32,5 +32,6 @@
 		"files": [
 			"resources/*.ttf"
 		]
-	}
+	},
+	"dependencies": { "geode.node-ids": ">=1.24.1" }
 }
