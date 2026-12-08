@@ -1,5 +1,8 @@
 # Changelog
 
+# 2.5.4
+- Slight performance improvements
+
 # 2.5.3
 - Fixed pause menu button
 
