@@ -1,6 +1,7 @@
 # Changelog
 
 # 2.5.4
+- Fix mobile touch issues
 - Slight performance improvements
 
 # 2.5.3
