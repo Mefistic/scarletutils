@@ -97,9 +97,6 @@ bool blackOrbUfo = false;
 bool releaseGravityOrbsPrevent = false;
 bool optimizeStackedOrbs = Mod::get()->getSavedValue<bool>("optimizeStackedOrbs", false);
 
-cocos2d::CCLayerColor* m_startFadeLayer = nullptr;
-cocos2d::CCLayerColor* m_endFadeLayer = nullptr;
-
 bool optimizeRingJump = false;
 bool optimizeStartDashing = false;
 bool optimizeStopDashing = false;
