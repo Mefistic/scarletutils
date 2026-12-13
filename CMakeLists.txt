@@ -16,9 +16,7 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
-# set(FT_DISABLE_PNG ON CACHE BOOL "" FORCE)
-# set(FT_DISABLE_BROTLI ON CACHE BOOL "" FORCE)
-CPMAddPackage("gh:meticulousRose/gd-imgui-cocos#dbec5f2")
+CPMAddPackage("gh:meticulousRose/gd-imgui-cocos#da7878e6f8306c9ba611a6a4b33042ec4413498c")
 
 target_link_libraries(${PROJECT_NAME} imgui-cocos)
 
