@@ -4,6 +4,11 @@
 using namespace geode::prelude;
 
 class $modify(ScarletPlayLayer, PlayLayer) {
+    struct Fields {
+        cocos2d::CCLayerColor* m_startFadeLayer = nullptr;
+        cocos2d::CCLayerColor* m_endFadeLayer = nullptr;
+    };
+
     void addObject(GameObject* object) {
         if (!PlayLayer::get())
             return PlayLayer::addObject(object);
@@ -106,6 +111,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
     }
 
     void applyStartFade() {
+        auto m_startFadeLayer = m_fields->m_startFadeLayer;
+
         if (fadeLevel && fadeLevelInDuration > 0) {
             if (m_startFadeLayer) return;
 
@@ -142,6 +149,7 @@ class $modify(ScarletPlayLayer, PlayLayer) {
     void showEndLayer() {
         PlayLayer::showEndLayer();
 
+        auto m_endFadeLayer = m_fields->m_endFadeLayer;
         if (fadeLevel && fadeLevelOutDuration > 0) {
             if (m_endFadeLayer)
                 return;

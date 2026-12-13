@@ -91,9 +91,6 @@ extern bool blackOrbUfo;
 extern bool releaseGravityOrbsPrevent;
 extern bool optimizeStackedOrbs;
 
-extern cocos2d::CCLayerColor* m_startFadeLayer;
-extern cocos2d::CCLayerColor* m_endFadeLayer;
-
 constexpr std::array<float, 3> colorToFloat(cocos2d::ccColor3B color) {
     return {
         color.r / 255.0f,
